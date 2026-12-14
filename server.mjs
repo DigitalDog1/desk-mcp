@@ -15,6 +15,7 @@ import path from "node:path";
 import { cdp } from "./lib/cdp.mjs";
 import { resolveArgs } from "./lib/batch.mjs";
 import { Worker } from "./lib/worker.mjs";
+import { uiKey } from "./lib/ui-key.mjs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -77,14 +78,6 @@ function positiveMs(name, fallback) {
 const UI_TIMEOUT_MS = positiveMs("DESK_UI_TIMEOUT_MS", 8_000);
 const UI_COOLDOWN_MS = positiveMs("DESK_UI_COOLDOWN_MS", 90_000);
 const uiSuspect = new Map();
-
-function uiKey(tool, a) {
-  const t = a && typeof a === "object" ? a.hwnd || a.title || a.elementId || "" : "";
-  // PowerShell -like регистронезависим, поэтому 'ZzzBroken' и 'zzzbroken' — то
-  // же окно. Без приведения к нижнему регистру блокировку обходили сменой
-  // регистра одной буквы.
-  return `${tool}|${String(t).trim().toLowerCase() || "*"}`;
-}
 
 // Общий дедлайн на весь вызов, а не только на обмен с воркером: ensure() с
 // паузой 30 с при пяти зависаниях подряд выполняется ДО постановки таймера,
