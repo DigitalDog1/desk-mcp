@@ -39,6 +39,8 @@ cd desk-mcp
 npm ci
 ```
 
+**Window recovery demo.** From this checkout, run `node examples/recovery.mjs` after installing the dependencies. It opens two disposable WPF windows and pauses A for 16 seconds. A returns `Timeout`, B still returns a button, and retrying A returns `UIABlocked`. A missing button returns `ElementNotFound`. Add `--fallback` to test the PowerShell search path in a temporary copy without the native helper. The demo sends no clicks or keystrokes.
+
 Add the server to your MCP client's configuration. Replace the path with the **absolute path** to your clone:
 
 ```json

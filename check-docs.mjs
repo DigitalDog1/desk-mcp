@@ -16,6 +16,11 @@ for (const [name, text] of [["README.md", en], ["README.ru.md", ru]]) {
   }
 }
 assert.deepEqual(unique(en, /DESK_[A-Z_]+/g), unique(ru, /DESK_[A-Z_]+/g), "environment variables differ");
+for (const code of ["Timeout", "UIABlocked", "ElementNotFound"]) {
+  for (const doc of [en, ru]) {
+    assert(doc.includes("`" + code + "`"), "Recovery example missing error code " + code);
+  }
+}
 const fence = String.fromCharCode(96).repeat(3);
 const blocks = (s) => [...s.matchAll(new RegExp(fence + "(?:json|powershell)\\n([\\s\\S]*?)" + fence, "g"))].map((m) => m[1].trim());
 assert(blocks(en).length >= 5, "runnable examples missing");

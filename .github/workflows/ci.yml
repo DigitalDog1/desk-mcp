@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, demo/window-recovery]
   pull_request:
     branches: [main]
 
@@ -35,6 +35,7 @@ jobs:
           cache: npm
       - run: npm ci --no-fund
       - run: npm run check
+      - run: node --check examples/recovery.mjs
       - run: npm run check:docs
       - run: npm run test:unit
       - name: PowerShell syntax and native UIA compilation

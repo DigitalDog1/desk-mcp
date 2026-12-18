@@ -62,3 +62,8 @@ bench-last.json
 !check-docs.mjs
 !check-package.mjs
 /benchmark-results.json
+
+# Local test caches
+__pycache__/
+.pytest_cache/
+.recovery-*/
